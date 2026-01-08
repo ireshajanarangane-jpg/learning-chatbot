@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Learning ChatBot</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .chat-container {
+    width: 400px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .chat-header {
+    background: #4a90e2;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    text-align: center;
+  }
+  .chat-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .chat-footer {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background: #f9f9f9;
+  }
+  .chat-footer input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-right: 5px;
+  }
+  .chat-footer button {
+    padding: 8px 12px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .message {
+    margin-bottom: 10px;
+    max-width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .user {
+    align-self: flex-end;
+    background: #e1f0ff;
+    color: #0066cc;
+  }
+  .bot {
+    align-self: flex-start;
+    background: #e6f4ea;
+    color: #2e7d32;
+  }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">?? Learning ChatBot</div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-footer">
+    <input id="userInput" placeholder="Ask any question (English only)..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+// Predefined ICT + Math Questions (English only)
+const knowledge = [
+  // ICT Questions
+  { q:["html","what is html","web page structure"], a:"HTML is used to structure web pages." },
+  { q:["css","what is css","web page style"], a:"CSS is used to style web pages." },
+  { q:["javascript","js","what is javascript"], a:"JavaScript adds interactivity to websites." },
+  { q:["variable","what is variable","define variable"], a:"A variable stores data in programming." },
+  { q:["loop","for loop","while loop","programming loop"], a:"A loop repeats code until a condition is met." },
+  { q:["binary","what is binary","binary system"], a:"Binary system uses only 0 and 1 to represent data in computing." },
+  { q:["algorithm","what is algorithm"], a:"An algorithm is a step-by-step procedure to solve a problem." },
+  
+  // Math Questions
+  { q:["algebra","solve algebra","algebra question"], a:"Algebra is a branch of mathematics dealing with symbols and rules to manipulate them." },
+  { q:["geometry","what is geometry","angles","shapes"], a:"Geometry is the branch of mathematics concerned with shapes, sizes, and properties of space." },
+  { q:["fraction","what is fraction","fraction problem"], a:"A fraction represents a part of a whole number." },
+  { q:["decimal","what is decimal","decimal number"], a:"A decimal number is a number that includes a decimal point." },
+  { q:["equation","solve equation"], a:"An equation is a statement that shows two expressions are equal." },
+  { q:["percentage","what is percentage"], a:"A percentage is a fraction of 100." }
+];
+
+// Function to send user message
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const text = input.value.toLowerCase().replace(/[?.!]/g,"").trim();
+  if(text === "") return;
+
+  const chatBody = document.getElementById("chatBody");
+  
+  // Add user message
+  const userMsg = document.createElement("div");
+  userMsg.classList.add("message","user");
+  userMsg.textContent = text;
+  chatBody.appendChild(userMsg);
+  
+  // Scroll to bottom
+  chatBody.scrollTop = chatBody.scrollHeight;
+  
+  // Find answer
+  let reply = "Sorry, I don't know that yet.";
+  for(let item of knowledge){
+    for(let key of item.q){
+      if(text.includes(key)){
+        reply = item.a;
+        break;
+      }
+    }
+  }
+  
+  // Add bot response
+  const botMsg = document.createElement("div");
+  botMsg.classList.add("message","bot");
+  botMsg.textContent = reply;
+  chatBody.appendChild(botMsg);
+
+  // Scroll to bottom
+  chatBody.scrollTop = chatBody.scrollHeight;
+  
+  // Clear input
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
